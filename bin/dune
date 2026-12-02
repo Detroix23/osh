@@ -1,0 +1,4 @@
+(executable
+ (public_name osh)
+ (name main)
+ (libraries osh))
