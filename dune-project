@@ -5,22 +5,18 @@
 (generate_opam_files true)
 
 (source
- (github username/reponame))
+ (github Detroix23/osh))
 
-(authors "Author Name <author@example.com>")
-
-(maintainers "Maintainer Name <maintainer@example.com>")
+(authors "Detroix23 <detroix23@gmail.com>")
 
 (license LICENSE)
 
-(documentation https://url/to/documentation)
-
 (package
  (name osh)
- (synopsis "A short synopsis")
+ (synopsis "OCaml shell tools.")
  (description "A longer description")
  (depends ocaml)
  (tags
-  ("add topics" "to describe" your project)))
+  ("shell" "linux")))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html
