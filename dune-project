@@ -14,7 +14,7 @@
 (package
  (name osh)
  (synopsis "OCaml shell tools.")
- (description "A longer description")
+ (description "A longer description for OCaml shell tools.")
  (depends ocaml)
  (tags
   ("shell" "linux")))

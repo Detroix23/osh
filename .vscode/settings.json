@@ -3,5 +3,8 @@
     "ocaml.sandbox": {
         "kind": "opam",
         "switch": "${workspaceFolder:osh}"
-    }
+    },
+    "editor.detectIndentation": false,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
 }

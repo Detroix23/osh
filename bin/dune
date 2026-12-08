@@ -1,4 +1,11 @@
 (executable
  (public_name osh)
  (name main)
- (libraries osh))
+ (libraries osh)
+)
+
+(executable
+ (public_name lol)
+ (name lol)
+ (libraries osh)
+)
