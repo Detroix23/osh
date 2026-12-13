@@ -9,11 +9,18 @@ let main () = (
   print_endline (Osh.Sequences.format_list Osh.Arguments.arguments "; ");
 
   print_endline "## Paths.";
-  let i = "./qsd/sqd" in 
-  let p = Osh.Paths.create_file i in
-  Printf.printf "- %s : %s\n" i (match p with 
-    | Ok v -> Osh.Paths.format_file v
-    | Error e -> e);
+  List.iter 
+    (fun i ->   
+      let p = Osh.Paths.create_path i in
+      Printf.printf 
+        "- %s : %s (root=%s, path=%s, file=%s)\n" 
+        i 
+        (Osh.Paths.format_path_linux p)
+        (match p.root with None -> "None" | Some r -> "Some " ^ r)
+        (Osh.Sequences.format_list p.path " ")
+        (Osh.Paths.format_filesystem_type p.file)
+    )
+    ["./qsd/sqd"; "."; "/home/detroix23/Code/osh"];
 
   print_endline "## File listing.";
   Array.iter 

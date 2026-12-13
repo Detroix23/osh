@@ -10,16 +10,15 @@ let rec array_to_list_from a i =
   then []
   else a.(i)::(array_to_list_from a (i+1))
 
+let rec concat_rev s l = match l with 
+  | [] -> ""
+  | [x] -> x
+  | x::xs -> (concat_rev s xs) ^ s ^ x
+
 (** Array to list. *)
 let array_to_list a = array_to_list_from a 0
 
-(** Join a `string list` separated by a separator `s`*)
-let rec join_list l s = match l with
-  | [] -> ""
-  | [x] -> x
-  | x::xs -> x ^ s ^ (join_list xs s)
-
-let format_list l s = "[" ^ (join_list l s) ^ "]"
+let format_list l s = "[" ^ (String.concat s l) ^ "]"
 
 let rec split_on_chars_rev_from s cs i m =
   if i >= String.length s 
