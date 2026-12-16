@@ -54,13 +54,13 @@ let determine_file_type path = match path.path with
     else InexistentFile
 
 let create_path raw = 
-  let temp_path = ({
+  let p = ({
     root=determine_root raw;
     path=Sequences.split_on_chars_rev raw separators;
     file=InexistentFile;
   }: path)
   in ({
-    root=temp_path.root;
-    path=temp_path.path;
-    file=determine_file_type temp_path 
+    root=p.root;
+    path=p.path;
+    file=determine_file_type p 
   }: path)

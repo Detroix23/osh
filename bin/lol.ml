@@ -2,8 +2,10 @@
 * # OSH : LOL.
 *)
 
+open Osh.Colors
+
 let main () = (
-  print_endline "# Osh : LOL.";
+  Printf.lprintf "%s # Osh : LOL. %s" [C.blue1; C.fin];
 
   print_endline "## CLI.";
   print_endline (Osh.Sequences.format_list Osh.Arguments.arguments "; ");
