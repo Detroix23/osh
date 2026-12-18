@@ -5,7 +5,10 @@
 open Osh.Colors
 
 let main () = (
-  Printf.lprintf "%s # Osh : LOL. %s" [C.blue1; C.fin];
+  Printf.lprintf "%s # Osh : LOL. %s" [full Bold Black BrightWhite; fin];
+
+  print_endline "## Colors";
+  ControlSequenceRegister.print_all_combinations " ";
 
   print_endline "## CLI.";
   print_endline (Osh.Sequences.format_list Osh.Arguments.arguments "; ");
