@@ -9,6 +9,11 @@ type filesystem_type =
   | File of { name: string; extension: string }
   | Directory of string
 
+let file_name = function 
+  | InexistentFile -> "∅"
+  | File { name=n; extension=e } -> n ^ "." ^ e
+  | Directory n -> n
+
 let format_filesystem_type = function 
   | InexistentFile -> "InexistentFile"
   | File { name=n; extension=e} -> "File of name=" ^ n ^ " extension=" ^ e
@@ -22,6 +27,13 @@ type path = {
   path: string list;
   file: filesystem_type;
 }
+
+(** Path to present directory `.`.*)
+let here = {root=None; path=["."]; file=Directory "."}
+(** Path to the parent directory `..`. *)
+let up = {root=None; path=[".."]; file=Directory ".."}
+
+let path_name p = file_name p.file
 
 let format_path_linux path = match path.root with
   | None -> Sequences.concat_rev "/" path.path
@@ -64,3 +76,20 @@ let create_path raw =
     path=p.path;
     file=determine_file_type p 
   }: path)
+
+let parse_extension p = match p.file with
+  | Directory _ -> Extensions.directory
+  | File { extension=e; _ } -> Extensions.get_extension e
+  | InexistentFile -> Extensions.inexistent
+
+let format_path_head p = String.concat " " [
+  (parse_extension p).icon;
+  path_name p;
+] 
+
+(** `add_path a b` Appends `a` to `b`*)
+let add_path a b = {
+  root=b.root;
+  path=a.path @ b.path;
+  file=a.file
+}
