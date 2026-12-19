@@ -1,6 +1,7 @@
 (** # Osh : paths.
 lib/paths.ml
 *)
+open Colors
 
 let separators = ['/'; '\\']
 
@@ -82,9 +83,15 @@ let parse_extension p = match p.file with
   | File { extension=e; _ } -> Extensions.get_extension e
   | InexistentFile -> Extensions.inexistent
 
-let format_path_head p = String.concat " " [
-  (parse_extension p).icon;
+let format_path_head p = String.concat "" [
+  (match p.file with 
+    | Directory _ -> col Bold Blue
+    | File _ -> col Normal BrightGreen
+    | InexistentFile -> col Normal Red);
+  (parse_extension p).icon; 
+  " ";
   path_name p;
+  fin;
 ] 
 
 (** `add_path a b` Appends `a` to `b`*)
@@ -92,4 +99,4 @@ let add_path a b = {
   root=b.root;
   path=a.path @ b.path;
   file=a.file
-}
+} 

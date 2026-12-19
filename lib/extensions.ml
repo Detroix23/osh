@@ -18,8 +18,8 @@ let extensions = List.map (
   in make_extension n ts i
 )[
   "Text", ["txt"], "";
-  "Python", ["py"], "(py)";
-  "OCaml", ["ml"], "(ml)";
+  "Python", ["py"], "󰌠";
+  "OCaml", ["ml"], "";
 ]
 
 let get_extension ext = 

@@ -5,7 +5,12 @@
 Display clean list of files in the terminal, with customizable input.
 
 For the icons, uses Nerd Fonts :
-- https://www.nerdfonts.com/cheat-sheet
+- [Nerd Font](https://www.nerdfonts.com/cheat-sheet)
+- `nerdfix` CLI tool
+
+> [!warning]
+> To display correctly Nerd Font's glyphs,
+> do not install the font via package manager but install them manually from their website.
 
 For OCaml TUI, see :
 - [OCaml TUIs (archived)](https://github.com/ocaml-tui/)
