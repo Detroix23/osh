@@ -5,7 +5,13 @@
 )
 
 (executable
- (public_name lol)
- (name lol)
+ (public_name test_colors)
+ (name test_colors)
+ (libraries osh)
+)
+
+(executable
+ (public_name test_paths)
+ (name test_paths)
  (libraries osh)
 )

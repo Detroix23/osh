@@ -15,8 +15,14 @@
  (name osh)
  (synopsis "OCaml shell tools.")
  (description "A longer description for OCaml shell tools.")
- (depends ocaml)
  (tags
-  ("shell" "linux")))
+  ("shell" "linux"))
+ (depends 
+  (ocaml (>= 5.0.0))
+  dune 
+  (ocaml-lsp-server :with-dev-setup)
+ )
+
+)
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

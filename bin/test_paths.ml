@@ -4,10 +4,7 @@
 open Osh.Colors
 
 let main () = (
-  Printf.lprintf "%s # Osh : LOL. %s\n" [full Bold Black BrightWhite; fin];
-
-  print_endline "## Colors";
-  ControlSequenceRegister.print_all_combinations " ";
+  Printf.lprintf "%s # Osh : LOL. %s\n" [code_full Bold Black BrightWhite; fin];
 
   print_endline "## CLI.";
   print_endline (Osh.Sequences.format_list Osh.Arguments.arguments "; ");
@@ -40,7 +37,7 @@ let main () = (
 
 
   print_endline "\n## File listing.";
-  print_endline "Protype : \n";
+  print_endline "Prototype : \n";
 
   let format_files p = String.concat "\n| "
     (("Listing : " ^ Osh.Paths.format_path_head p)

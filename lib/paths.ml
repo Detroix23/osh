@@ -12,7 +12,7 @@ type filesystem_type =
 
 let file_name = function 
   | InexistentFile -> "∅"
-  | File { name=n; extension=e } -> n ^ "." ^ e
+  | File { name=n; extension=e } -> n ^ (if e <> "" then "." else "") ^ e
   | Directory n -> n
 
 let format_filesystem_type = function 
@@ -85,9 +85,9 @@ let parse_extension p = match p.file with
 
 let format_path_head p = String.concat "" [
   (match p.file with 
-    | Directory _ -> col Bold Blue
-    | File _ -> col Normal BrightGreen
-    | InexistentFile -> col Normal Red);
+    | Directory _ -> code_col Bold Blue
+    | File _ -> code_col Normal BrightGreen
+    | InexistentFile -> code_col Normal Red);
   (parse_extension p).icon; 
   " ";
   path_name p;
