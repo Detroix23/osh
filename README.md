@@ -4,6 +4,14 @@
 
 Display clean list of files in the terminal, with customizable input.
 
+RGB and HSV support in terminal for 4, 8 and 24 bits :
+
+![HSV table only displayed in terminal.](resources/Osh-Colors_HSV1.png)
+
+File listing :
+
+![Listed files with icons.](resources/Osh-Lol_Preview1.png)
+
 For the icons, uses Nerd Fonts :
 - [Nerd Font](https://www.nerdfonts.com/cheat-sheet)
 - `nerdfix` CLI tool
