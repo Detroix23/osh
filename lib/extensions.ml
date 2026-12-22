@@ -17,9 +17,43 @@ let extensions = List.map (
   fun p3 -> let n, ts, i = p3 
   in make_extension n ts i
 )[
-  "Text", ["txt"], "";
-  "Python", ["py"], "󰌠";
-  "OCaml", ["ml"], "";
+  (* Code. *)
+  "JavaScript", ["js"], "󰌞";
+  "TypeScript", ["ts"], "󰛦";
+  "Rust", ["rs"],       "󱘗";
+  "TOML", ["toml"],     "";
+  "XML", ["xml"],       "󰗀";
+  "Java", ["jar"],      "󰬷";
+  "C", ["c"],           "";
+  "C++", ["cpp"],       "󰙲";
+  "H", ["h"],           "";
+  "Go", ["go"],         "󰟓";
+  "PHP", ["php"],       "󰌟";
+  "HTML", ["html"],     "";
+  "CSS", ["css"],       "";
+  "Shell", ["sh"],      "";
+  "Powershell", ["ps1"], "󰨊";
+  "YAML", ["yaml"; "yml"], "";
+  "Python", ["py"; "pyc"], "󰌠";
+  "Git", ["git"; "gitignore"], "󰊢";
+  "OCaml", ["ml"; "mli"; "opam"], "";
+  "JSON", ["json"; "jsonc"; "jsonl"], "";
+  "Bash", [".bashrc"; ".bash_profile"], "󱆃";
+  (* Medias. *)
+  "PDF", ["pdf"],       "";
+  "Text", ["txt"],      "";
+  "Markdown", ["md"],   "󰍔";
+  "SVG", ["svg"],       "";
+  "Music", ["mp3"; "flac"; "m4a"],              "󰝚";
+  "Picture", ["jpeg"; "jpg"; "png"; "webm"],    "";
+  "Video", ["mp4"; "mov"; "avi"; "mkv"; "gif"], "";
+  (* Data. *)
+  "Out", ["out"],   "󰒓";
+  "Old", ["old"],   "";
+  "Pub", ["pub"],   "";
+  "Logs", ["log"],  "";
+  "Info", ["info"], "";
+  "Lock", ["lock"], "󰌾";
 ]
 
 let get_extension ext = 

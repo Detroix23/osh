@@ -10,7 +10,13 @@ test project:
 build:
   opam exec -- dune build
 
-# Build a release binary for `project`. Binary will be copied to `dist`.
-release project:
+# Check icons integrety.
+check:
+  @echo "Checking icons with 'nerdfix' in directories 'src', 'lib'."
+  nerdfix check lib/* src/*
+
+#Build a release binary for `project`. Binary will be copied to `dist`.
+release project: && check
   opam exec -- dune build --profile release src/{{project}}.exe
   cp _build/default/src/{{project}}.exe dist/{{project}}_$(uname -m).exe
+ 
