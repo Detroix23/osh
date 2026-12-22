@@ -11,7 +11,7 @@ let make_extension n ts i = {name=n; tokens=ts; icon=i}
 
 let directory = make_extension "Directory" [] ""
 let generic = make_extension "Generic" [] ""
-let inexistent = make_extension "Inexistent" [] ""
+let inexistent = make_extension "Inexistent" [] "∅"
 
 let extensions = List.map (
   fun p3 -> let n, ts, i = p3 

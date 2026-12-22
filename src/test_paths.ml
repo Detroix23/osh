@@ -7,7 +7,7 @@ let main () = (
   Printf.lprintf "%s # Osh : LOL. %s\n" [code_full Bold Black BrightWhite; fin];
 
   print_endline "## CLI.";
-  print_endline (Osh.Sequences.format_list Osh.Arguments.arguments "; ");
+  print_endline (Osh.Sequences.format_list "; " Osh.Arguments.arguments );
 
   print_endline "## Paths.";
   let test_raw_path i =   
@@ -17,7 +17,7 @@ let main () = (
       i 
       (Osh.Paths.format_path_linux p)
       (match p.root with None -> "None" | Some r -> "Some " ^ r)
-      (Osh.Sequences.format_list p.path " ")
+      (Osh.Sequences.format_list " " p.path)
       (Osh.Paths.format_filesystem_type p.file)
       (Osh.Paths_format.path_head p) in 
     List.iter test_raw_path [
@@ -28,7 +28,7 @@ let main () = (
     "+ %s \n| root=%s, \n| path=%s, \n| file=%s, \n| head=%s\n" 
     (Osh.Paths.format_path_linux p)
     (match p.root with None -> "None" | Some r -> "Some " ^ r)
-    (Osh.Sequences.format_list p.path " ")
+    (Osh.Sequences.format_list " " p.path)
     (Osh.Paths.format_filesystem_type p.file)
     (Osh.Paths_format.path_head p) in
     let r1 = Osh.Paths.create_path "/home/detroix23/Code/osh" in
@@ -40,7 +40,7 @@ let main () = (
   print_endline "Prototype : \n";
 
   
-  print_endline (Osh.Paths_format.files Osh.Paths.here);
+  print_endline (Osh.Files.files (Osh.Paths.here ()) "\n" Osh.Paths_format.path_debug);
     
   print_endline "End"
 )

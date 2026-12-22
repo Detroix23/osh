@@ -18,7 +18,8 @@ let rec concat_rev s l = match l with
 (** Array to list. *)
 let array_to_list a = array_to_list_from a 0
 
-let format_list l s = "[" ^ (String.concat s l) ^ "]"
+(** `format_list s l` stringify the list `l` separated by string `s`. *)
+let format_list s l = "[" ^ (String.concat s l) ^ "]"
 
 let rec split_on_chars_rev_from s cs i m =
   if i >= String.length s 
@@ -28,3 +29,7 @@ let rec split_on_chars_rev_from s cs i m =
   else split_on_chars_rev_from s cs (i+1) (m ^ String.of_char s.[i])
 
 let split_on_chars_rev s cs = split_on_chars_rev_from s cs 0 ""
+
+
+(** Remove any (empty string; space string) of the given string list. *)
+let sprune = List.filter (fun x -> not (Array.mem x [|""; " "|]))
