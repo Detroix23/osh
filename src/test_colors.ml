@@ -59,6 +59,30 @@ let main () = (
       print_newline ()
   done);
 
+  print_endline "\n## 8-bits HSV \n\n";
+  let nx = 120 in
+  let ny = 30 in
+  (for y = 0 to (ny) do
+    for x = 0 to (nx) do
+        Printf.printf "%s %s" (code_bg8 (rgb_of_hsv { 
+          hue=(float_of_int x) /. (float_of_int nx);
+          saturation=(float_of_int y) /. (float_of_int ny);
+          value=1.0;
+        })) fin
+      done;
+      print_newline ()
+  done;
+  for y = 0 to (ny) do
+    for x = 0 to (nx) do
+        Printf.printf "%s %s" (code_bg8 (rgb_of_hsv { 
+          hue=(float_of_int x) /. (float_of_int nx);
+          saturation=1.0;
+          value=(float_of_int (ny - y)) /. (float_of_int ny);
+        })) fin
+      done;
+      print_newline ()
+  done);
+
   print_endline "\nEnd"
 )
 

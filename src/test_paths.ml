@@ -19,7 +19,7 @@ let main () = (
       (match p.root with None -> "None" | Some r -> "Some " ^ r)
       (Osh.Sequences.format_list p.path " ")
       (Osh.Paths.format_filesystem_type p.file)
-      (Osh.Paths.format_path_head p) in 
+      (Osh.Paths_format.path_head p) in 
     List.iter test_raw_path [
       "./qsd/sqd"; "."; "/home/detroix23/Code/osh"; "./bin/lol.ml";
     ];
@@ -30,7 +30,7 @@ let main () = (
     (match p.root with None -> "None" | Some r -> "Some " ^ r)
     (Osh.Sequences.format_list p.path " ")
     (Osh.Paths.format_filesystem_type p.file)
-    (Osh.Paths.format_path_head p) in
+    (Osh.Paths_format.path_head p) in
     let r1 = Osh.Paths.create_path "/home/detroix23/Code/osh" in
     let p1 = Osh.Paths.create_path "bin/lol.ml" in
     test_path_sum (Osh.Paths.add_path p1 r1);
@@ -39,12 +39,8 @@ let main () = (
   print_endline "\n## File listing.";
   print_endline "Prototype : \n";
 
-  let format_files p = String.concat "\n| "
-    (("Listing : " ^ Osh.Paths.format_path_head p)
-    ::match (Osh.Files.list_directory p) with
-      | Some l -> List.map Osh.Paths.format_path_head l
-      | None -> []) in
-    print_endline (format_files Osh.Paths.here);
+  
+  print_endline (Osh.Paths_format.files Osh.Paths.here);
     
   print_endline "End"
 )

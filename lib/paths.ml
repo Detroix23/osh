@@ -34,7 +34,7 @@ let here = {root=None; path=["."]; file=Directory "."}
 (** Path to the parent directory `..`. *)
 let up = {root=None; path=[".."]; file=Directory ".."}
 
-let path_name p = file_name p.file
+let name p = file_name p.file
 
 let format_path_linux path = match path.root with
   | None -> Sequences.concat_rev "/" path.path
@@ -82,17 +82,6 @@ let parse_extension p = match p.file with
   | Directory _ -> Extensions.directory
   | File { extension=e; _ } -> Extensions.get_extension e
   | InexistentFile -> Extensions.inexistent
-
-let format_path_head p = String.concat "" [
-  (match p.file with 
-    | Directory _ -> code_col Bold Blue
-    | File _ -> code_col Normal BrightGreen
-    | InexistentFile -> code_col Normal Red);
-  (parse_extension p).icon; 
-  " ";
-  path_name p;
-  fin;
-] 
 
 (** `add_path a b` Appends `a` to `b`*)
 let add_path a b = {

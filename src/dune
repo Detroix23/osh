@@ -5,6 +5,24 @@
 )
 
 (executable
+ (public_name lol)
+ (name lol)
+ (libraries osh)
+)
+
+(executable
+ (public_name ocat)
+ (name ocat)
+ (libraries osh)
+)
+
+(executable
+ (public_name opath)
+ (name opath)
+ (libraries osh)
+)
+
+(executable
  (public_name test_colors)
  (name test_colors)
  (libraries osh)
